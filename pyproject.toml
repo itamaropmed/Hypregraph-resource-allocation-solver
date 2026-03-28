@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "hyperscheduler"
+version = "0.1.0"
+description = "Hypergraph-based resource scheduling and allocation framework"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+dependencies = [
+    "pulp>=2.7",          # LP / ILP solvers
+    "matplotlib>=3.6",    # convergence plotting
+    "numpy>=1.24",        # array ops in bank tuner
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hyperscheduler*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
