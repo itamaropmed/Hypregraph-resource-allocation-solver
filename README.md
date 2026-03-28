@@ -1,1 +1,0 @@
-# Hypregraph-resource-allocation-solver
